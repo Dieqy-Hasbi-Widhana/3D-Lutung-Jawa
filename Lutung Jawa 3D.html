@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lutung Jawa 3D</title>
+<meta name="claude:search" content="Animasi 3D ringan lutung Jawa berbulu hitam yang duduk di dahan, makan daun, berkedip, menoleh, dan mengayunkan ekor. Bisa diputar dan diperbesar, dengan panel fakta tentang status, jumlah, sebaran, dan perilaku. Javan lutur 3D.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,500&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--g:#f6cd73;--l:#a8e08a}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 42%,#7f9f7c,#365a44 42%,#0b1d15 90%);color:#fbfff6;font:500 13.5px/1.55 Nunito,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:-20%;background:repeating-linear-gradient(112deg,transparent 0 9%,rgba(255,240,180,.07) 12%,transparent 16%);animation:ray 14s ease-in-out infinite alternate}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.big{position:fixed;left:0;right:0;top:15%;text-align:center;font:900 19vw/1 Fraunces,Georgia,serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,230,.17)}
+.fx{position:fixed;left:0;right:0;text-align:center;pointer-events:none;z-index:3;text-shadow:0 2px 10px #000}
+h1{font:900 clamp(26px,5vw,48px)/1 Fraunces,Georgia,serif;margin:0;background:linear-gradient(90deg,#fff,var(--g),#fff) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shine 7s linear infinite}
+aside{position:fixed;top:calc(88px + env(safe-area-inset-top,0px));bottom:calc(108px + env(safe-area-inset-bottom,0px));width:min(270px,29vw);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;z-index:2;text-shadow:0 1px 3px #000,0 0 9px #000a;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 14px,#000 92%,transparent)}
+#L{left:14px}#P{right:14px;text-align:right}
+section{position:relative;padding:12px 0 8px 18px;animation:in .9s both;animation-delay:calc(var(--i)*.18s)}
+section::before{content:"";position:absolute;left:3px;top:0;bottom:0;width:2px;background:linear-gradient(var(--l),#a8e08a22)}
+section::after{content:"";position:absolute;left:-2px;top:18px;width:12px;height:12px;border-radius:0 100%;background:var(--l);animation:sway 3s ease-in-out infinite alternate}
+#P section{padding:12px 18px 8px 0}#P section::before{left:auto;right:3px}#P section::after{left:auto;right:-2px}
+h2{font:italic 500 clamp(15px,2vw,20px)/1.2 Fraunces,Georgia,serif;color:var(--g);margin:0 0 5px}
+p{margin:0 0 5px}small{opacity:.85}
+.n{display:block;font:900 clamp(30px,5vw,54px)/1 Fraunces,Georgia,serif}
+.bar{height:3px;margin:1px 0 6px;background:linear-gradient(90deg,var(--g),var(--l));border-radius:3px;width:var(--w);animation:grow 1.6s .5s both}
+.iucn{display:flex;gap:3px;margin:6px 0;justify-content:flex-end;flex-wrap:wrap}
+.iucn b{width:25px;height:25px;border:1px solid #fff8;border-radius:50%;display:grid;place-items:center;font-size:9px}
+.iucn .on{background:#e8a317;border-color:#ffe29a;animation:pulse 1.8s infinite}
+.dots{font-size:17px;letter-spacing:2px;color:var(--l);line-height:1.1}.dots i{color:var(--g);font-style:normal}
+.tag{display:inline-block;border:1px solid #fff7;border-radius:20px 3px;padding:1px 9px;margin:2px}
+footer{position:fixed;left:50%;transform:translateX(-50%);width:min(520px,92vw);bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:3;text-align:center;font-size:9.5px;line-height:1.45;pointer-events:none;text-shadow:0 1px 3px #000,0 0 8px #000}
+footer b{display:block;font-size:11px;font-weight:800;color:var(--g)}
+.ff{position:fixed;width:4px;height:4px;border-radius:50%;background:#ffef9e;box-shadow:0 0 10px 3px #ffd86b88;pointer-events:none;animation:fly 9s ease-in-out infinite alternate}
+@keyframes ray{to{transform:translateX(7%)}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes in{from{opacity:0;transform:translateY(22px)}}
+@keyframes sway{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+@keyframes grow{from{width:0}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #e8a31700}from{box-shadow:0 0 0 0 #e8a317cc}}
+@keyframes fly{33%{transform:translate(40px,-55px);opacity:.2}66%{transform:translate(-30px,-20px)}to{transform:translate(20px,45px);opacity:.4}}
+@media(max-width:850px){aside{left:auto;font-size:10.5px;line-height:1.45}#L{left:5px}#P{right:5px}section{padding-left:12px}#P section{padding-right:12px}.iucn b{width:19px;height:19px;font-size:7.5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="big">LUTUNG</div>
+<div class="fx" style="top:calc(14px + env(safe-area-inset-top,0px))"><h1>Lutung Jawa</h1><i>Trachypithecus auratus</i></div>
+<div id="m" class="fx" style="bottom:calc(12px + env(safe-area-inset-bottom,0px));text-align:center">Menyiapkan lutung…</div>
+<aside id="L">
+<section style="--i:0"><h2>Berapa jumlahnya?</h2><span class="n" id="num">3.727</span><p>perkiraan ekor di <b>TN Baluran saja</b> (2017–2018, rentang 1.979–7.019).</p><small>Angka total resmi tidak saya temukan.</small></section>
+<section style="--i:1"><h2>Seberapa padat?</h2><small>ekor per km²</small>
+<p>Bali Barat · 7<div class="bar" style="--w:4%"></div>Baluran · 15<div class="bar" style="--w:8%"></div>Dieng · 23<div class="bar" style="--w:12%"></div>Pangandaran · 190 <small>(data lama)</small><div class="bar" style="--w:100%"></div></section>
+<section style="--i:2"><h2>Rumahnya</h2><p><span class="tag">Jawa</span><span class="tag">Bali</span><span class="tag">Lombok</span></p><p>Hutan pantai, hutan hujan, pegunungan, hingga sabana Baluran.</p><small>Sebagian ahli menganggap populasi Jawa Barat spesies lain, <i>T. mauritius</i>.</small></section>
+</aside>
+<aside id="P">
+<section style="--i:1"><h2>Status: Rentan</h2><div class="iucn"><b>LC</b><b>NT</b><b class="on">VU</b><b>EN</b><b>CR</b></div><p>Daftar Merah IUCN, CITES Apendiks II, dan dilindungi hukum Indonesia.</p></section>
+<section style="--i:2"><h2>Satu keluarga</h2><div class="dots"><i>●</i> ●●●●●●●</div><p>Rata-rata 7–9 ekor (bisa 5–23), umumnya satu jantan dengan beberapa betina.</p></section>
+<section style="--i:3"><h2>Si hitam berjambul</h2><p>Ekor panjang, bulu gelap. Saat bayi, warnanya <b style="color:#ffa54a">jingga</b>!</p></section>
+<section style="--i:4"><h2>Menu harian</h2><p>Daun, buah, bunga, larva serangga. Ia ikut menyebarkan biji.</p></section>
+<section style="--i:5"><h2>Ancaman</h2><p>Habitat hilang, perburuan, perdagangan peliharaan. <b>Biarkan ia tetap di hutan.</b></p></section>
+</aside>
+<footer><b>3D DataViz: Dieqy Hasbi Widhana</b>Sumber: IUCN (2021), Frontiers in Zoology (2020), Handbook of the Mammals of the World, Wikipedia, Tirto.id, Universitas Mataram.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const msg=document.getElementById('m');
+setTimeout(()=>{try{
+const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z);
+const ren=new T.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,1.5));document.body.appendChild(ren.domElement);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,60);
+sc.add(new T.HemisphereLight(0xeaf6ff,0x35331f,.9));const sun=new T.DirectionalLight(0xfff0d8,1.1);sun.position.set(3,5,5);sc.add(sun);
+/* bentuk halus (jarak bertanda) */
+const sm=(a,b,k=.09)=>{const h=Math.max(0,Math.min(1,.5+.5*(b-a)/k));return b+(a-b)*h-k*h*(1-h)};
+function cap(a,b,r,s){const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=d[0]*d[0]+d[1]*d[1]+d[2]*d[2];return(x,y,z)=>{const px=x-a[0],py=y-a[1],pz=z-a[2],h=Math.max(0,Math.min(1,(px*d[0]+py*d[1]+pz*d[2])/L));return Math.hypot(px-d[0]*h,py-d[1]*h,pz-d[2]*h)-r-(s-r)*h}}
+const ell=(c,r)=>(x,y,z)=>{const a=(x-c[0])/r[0],b=(y-c[1])/r[1],d=(z-c[2])/r[2],k=Math.hypot(a,b,d),l=Math.hypot(a/r[0],b/r[1],d/r[2]);return l?k*(k-1)/l:-r[0]};
+const join=(l,k)=>(x,y,z)=>l.reduce((v,f)=>sm(v,f(x,y,z),k),9);
+/* shader bulu berlapis */
+const time={value:0},N=18;
+const vs=`attribute vec3 color;attribute float fl;uniform float layer,sway,time;varying vec3 vc,vp,vn,ve;varying float vf;
+void main(){vc=color;vp=position;vf=fl;vec4 w=modelMatrix*vec4(position,1.);vn=normalize(mat3(modelMatrix)*normal);
+w.xyz+=vn*fl*layer;w.y-=fl*layer*layer*.9;float h=max(0.,.3-w.y);w.x+=sway*h*h*.07*sin(time*1.3+w.y*1.4);
+ve=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+const fs=`precision highp float;uniform float layer;varying vec3 vc,vp,vn,ve;varying float vf;
+float hs(vec3 p){p=fract(p*.3183+.1)*17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main(){float s=ns(vp*vec3(62,24,62));if(layer>0.&&(vf<.004||s<.22+layer*.62))discard;
+vec3 n=normalize(vn),e=normalize(ve),L=normalize(vec3(.5,.7,.6));float d=clamp(dot(n,L)*.6+.4,0.,1.),r=pow(1.-abs(dot(n,e)),2.5),sp=pow(max(dot(n,normalize(L+e)),0.),14.);
+float fur=step(.004,vf),ao=mix(1.,.45+.75*layer,fur);
+vec3 c=vc*(.45+1.5*d)*ao+sp*(.06+.1*layer*fur)+r*vec3(.22,.27,.24)*(.25+.75*layer)*(.4+.6*fur);
+c+=fur*smoothstep(.68,.9,ns(vp*29.))*layer*vec3(.1,.085,.065);
+c*=fur>0.?1.:.85+.3*ns(vp*48.);gl_FragColor=vec4(c,1.);}`;
+const mats=sway=>Array.from({length:N},(_,i)=>new T.ShaderMaterial({vertexShader:vs,fragmentShader:fs,side:T.DoubleSide,uniforms:{layer:{value:i/(N-1)},sway:{value:sway},time}}));
+const M=mats(0),MT=mats(1);
+/* ubah bentuk menjadi jala segitiga sekali saja */
+function mesh(f,lo,hi,st,paint,par=sc,m=M){
+const n=lo.map((v,i)=>Math.ceil((hi[i]-v)/st)+1),[X,Y,Z]=n,id=(i,j,k)=>i+X*(j+Y*k),F=new Float32Array(X*Y*Z),at=new Int32Array(X*Y*Z).fill(-1),P=[],No=[],C=[],L=[],I=[];
+for(let k=0;k<Z;k++)for(let j=0;j<Y;j++)for(let i=0;i<X;i++)F[id(i,j,k)]=f(lo[0]+i*st,lo[1]+j*st,lo[2]+k*st);
+for(let k=0;k<Z-1;k++)for(let j=0;j<Y-1;j++)for(let i=0;i<X-1;i++){let x=0,y=0,z=0,c=0;
+ for(let a=0;a<3;a++)for(let b=0;b<4;b++){const o=[0,0,0];o[(a+1)%3]=b&1;o[(a+2)%3]=b>>1;const q=o.slice();q[a]=1;const u=F[id(i+o[0],j+o[1],k+o[2])],v=F[id(i+q[0],j+q[1],k+q[2])];if(u<0!=v<0){const t=u/(u-v);o[a]=t;x+=o[0];y+=o[1];z+=o[2];c++}}
+ if(!c)continue;const p=[lo[0]+(i+x/c)*st,lo[1]+(j+y/c)*st,lo[2]+(k+z/c)*st],e=.01,g=V(...[0,1,2].map(a=>{const q=p.slice(),r=p.slice();q[a]+=e;r[a]-=e;return f(...q)-f(...r)})).normalize(),[col,len]=paint(...p),cc=new T.Color(col);
+ at[id(i,j,k)]=P.length/3;P.push(...p);No.push(g.x,g.y,g.z);C.push(cc.r,cc.g,cc.b);L.push(len)}
+for(let k=1;k<Z-1;k++)for(let j=1;j<Y-1;j++)for(let i=1;i<X-1;i++)for(let a=0;a<3;a++){const q=[i,j,k];q[a]++;if(q[a]>=n[a]||F[id(i,j,k)]<0==F[id(...q)]<0)continue;
+ const v=[[0,0],[1,0],[1,1],[0,1]].map(([s,t])=>{const r=[i,j,k];r[(a+1)%3]-=s;r[(a+2)%3]-=t;return at[id(...r)]});if(v.every(w=>w>=0))I.push(v[0],v[1],v[2],v[0],v[2],v[3])}
+const g=new T.BufferGeometry(),A=(k,d,s)=>g.setAttribute(k,new T.Float32BufferAttribute(d,s));A('position',P,3);A('normal',No,3);A('color',C,3);A('fl',L,1);g.setIndex(I);
+const grp=new T.Group();m.forEach(x=>{const o=new T.Mesh(g,x);o.frustumCulled=false;grp.add(o)});par.add(grp);return grp}
+const FUR=0x141213,SKIN=0x2a2626;
+/* badan: pinggul menekan dahan (puncak dahan y = .28) */
+const parts=[ell([0,.6,-.03],[.45,.4,.38]),cap([0,.68,-.06],[0,1.38,.06],.37,.29),cap([0,1.35,.05],[0,1.68,.12],.23,.19),
+ cap([-.3,1.38,.04],[-.62,.95,.12],.15,.085),cap([-.62,.95,.12],[-.52,1,.5],.085,.055)];
+const hands=[cap([-.52,1,.5],[-.49,.98,.6],.065,.06)];
+for(const s of[-1,1]){parts.push(cap([.27*s,.6,0],[.52*s,.98,.52],.22,.11),cap([.52*s,.98,.52],[.62*s,.4,.14],.11,.065));
+ hands.push(cap([.62*s,.37,.1],[.62*s,.33,.22],.075,.07));
+ for(let i=-1.5;i<2;i++){const x=.62*s+i*.042;hands.push(cap([x,.33,.22],[x,.27,.32],.028,.025),cap([x,.27,.32],[x,.1,.33],.025,.016))}}
+for(let i=-1.5;i<2;i++){const y=.99+i*.035;hands.push(cap([-.49,y,.6],[-.45,y-.11,.66],.024,.015))}
+const torso=join(parts),hnd=join(hands,.03);
+mesh((x,y,z)=>sm(torso(x,y,z),hnd(x,y,z),.04),[-.9,0,-.55],[.9,1.95,.8],.032,(x,y,z)=>hnd(x,y,z)<.02?[SKIN,0]:[FUR,.085]);
+mesh(join([cap([0,.52,-.28],[0,.34,-.43],.13,.11),cap([0,.34,-.43],[0,-.5,-.45],.11,.09),cap([0,-.5,-.45],[.03,-1.35,-.42],.09,.07),cap([.03,-1.35,-.42],[.2,-1.85,-.25],.07,.045)],.05),[-.2,-2,-.62],[.4,.72,-.1],.028,()=>[FUR,.08],sc,MT);
+/* kepala */
+const head=new T.Group();head.position.set(0,1.62,.12);sc.add(head);
+const face=join([ell([0,.14,.29],[.17,.13,.13]),cap([-.2,.39,.26],[0,.4,.31],.03,.045),cap([0,.4,.31],[.2,.39,.26],.045,.03),ell([-.36,.27,0],[.06,.1,.05]),ell([.36,.27,0],[.06,.1,.05])],.04);
+const skull=join([ell([0,.3,0],[.36,.36,.32]),cap([0,.58,.02],[0,.87,-.1],.14,.005),cap([-.22,.2,.04],[-.47,.09,-.02],.12,.005),cap([.22,.2,.04],[.47,.09,-.02],.12,.005),face],.08);
+mesh(skull,[-.56,-.12,-.42],[.56,.96,.5],.022,(x,y,z)=>{
+ const inFace=z>.16&&(x/.27)**2+((y-.23)/.29)**2<1||face(x,y,z)<.012;
+ if(!inFace)return[FUR,y>.55?.13:.075];
+ if(Math.hypot(Math.abs(x)-.03,y-.17)<.018||Math.abs(y-.085+x*x*1.4)<.011&&Math.abs(x)<.1)return[0x050404,0];
+ return[y<.2?0x393233:SKIN,0]},head);
+const ball=new T.SphereGeometry(1,24,18),std=(c,r)=>new T.MeshStandardMaterial({color:c,roughness:r});
+function add(p,m,pos,s,g=ball){const o=new T.Mesh(g,m);o.position.set(...pos);o.scale.set(...s);p.add(o);return o}
+const eyes=[-1,1].map(s=>{const e=new T.Group();e.position.set(.11*s,.3,.29);head.add(e);
+ add(e,std(0x8d4f14,.1),[0,0,0],[.062,.056,.055]);add(e,std(0x040302,.05),[0,0,.042],[.03,.031,.018]);add(e,new T.MeshBasicMaterial({color:0xffffff}),[.018,.02,.058],[.01,.01,.006]);return e});
+/* lengan kanan bergerak */
+const seg=(L,r,s)=>mesh(cap([0,0,0],[0,L,0],r,s),[-.2,-.2,-.2],[.2,L+.2,.2],.025,()=>[FUR,.065]);
+const up=seg(.55,.15,.085),fore=seg(.5,.085,.055),hand=new T.Group();sc.add(hand);
+const skin=std(SKIN,.7),leafM=std(0x4c8a30,.7);
+add(hand,skin,[0,0,0],[.075,.08,.065]);for(let i=-1.5;i<2;i++)add(hand,skin,[-.075,i*.033,.025],[.075,.018,.02]);
+add(hand,leafM,[-.15,.09,.02],[.15,.085,.012]).rotation.z=-.5;
+const S=V(.3,1.38,.04),E=V(0,0,0),W=V(0,0,0),Y=V(0,1,0),d=V(0,0,0);
+function place(o,a,b,L){d.subVectors(b,a);const l=d.length();o.position.copy(a);o.scale.set(1,l/L,1);o.quaternion.setFromUnitVectors(Y,d.divideScalar(l))}
+/* dahan dengan bayangan kontak */
+const bg=new T.CylinderGeometry(.28,.28,8,48,240);bg.rotateZ(Math.PI/2);
+const p=bg.attributes.position,col=[];
+for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.atan2(z,y),g=Math.sin(a*23+Math.sin(x*5)*2)*.5+Math.sin(a*9-x*11)*.5;
+ const far=Math.min(1,Math.abs(x)/1.6),k=1+g*.035*far;p.setXYZ(i,x,y*k,z*k);
+ const touch=y>0?Math.max(.3,Math.min(1,Math.hypot(x/.55,z/.3)*.8),0):1,c=new T.Color(y>.18&&Math.sin(x*7+z*13)>.6?0x3f5426:0x665039).multiplyScalar((.8+g*.3)*(Math.abs(x)<.8?touch:1));col.push(c.r,c.g,c.b)}
+bg.setAttribute('color',new T.Float32BufferAttribute(col,3));bg.computeVertexNormals();
+sc.add(new T.Mesh(bg,new T.MeshStandardMaterial({vertexColors:true,roughness:1})));
+for(let i=0;i<60;i++){const s=i%2?-1:1,o=add(sc,leafM,[s*(2+Math.random()*1.3),Math.random()*.9-.2,-.3-Math.random()*.6],[.19,.09,.012]);o.rotation.set(Math.random(),Math.random()*3,Math.random()*3)}
+leafM.side=T.DoubleSide;
+let off=0;
+for(let i=0;i<16;i++){const s=document.createElement("span");s.className="ff";s.style.cssText=`left:${Math.random()*100}%;top:${15+Math.random()*75}%;animation-delay:-${Math.random()*9}s`;document.body.appendChild(s)}
+let yaw=.3,cy=.3,pitch=.08,dist=1,k=0,pinch=0;const Pt=new Map(),el=ren.domElement,zoom=f=>dist=Math.min(1.4,Math.max(.4,dist*f));
+el.onpointerdown=e=>{Pt.set(e.pointerId,[e.clientX,e.clientY]);el.setPointerCapture(e.pointerId)};
+el.onpointerup=el.onpointercancel=e=>{Pt.delete(e.pointerId);pinch=0};
+el.onpointermove=e=>{const o=Pt.get(e.pointerId);if(!o)return;if(Pt.size==1){yaw-=(e.clientX-o[0])*.008;pitch=Math.min(.7,Math.max(-.15,pitch+(e.clientY-o[1])*.004))}
+ Pt.set(e.pointerId,[e.clientX,e.clientY]);if(Pt.size==2){const[a,b]=[...Pt.values()],h=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(pinch/h);pinch=h}};
+el.addEventListener('wheel',e=>{e.preventDefault();zoom(1+e.deltaY*.001)},{passive:false});
+function size(){const w=el.clientWidth,h=el.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+for(const n of['gesturestart','wheel'])document.addEventListener(n,e=>{if(n!='wheel'||e.ctrlKey)e.preventDefault()},{passive:false});addEventListener('resize',size);size();
+ren.setAnimationLoop(ms=>{const t=ms*.001,ph=(t-off)%11,ss=(a,b)=>{const v=Math.min(1,Math.max(0,(ph-a)/(b-a)));return v*v*(3-2*v)};
+ time.value=t;k=ss(1.5,3)-ss(6.5,8.2);
+ E.set(.68,.95,.18).lerp(V(.6,1.12,.42),k);W.set(.43,.84,.6).lerp(V(.21,1.6,.52),k);
+ place(up,S,E,.55);place(fore,E,W,.5);hand.position.copy(W);
+ const look=[.5,-.45,.1,-.15,.35][Math.floor(t/3.3)%5]*(1-k);
+ head.rotation.y+=(look-head.rotation.y)*.05;
+ head.rotation.x=k*.12+(k>.9?Math.sin(t*9)*.025:Math.sin(t*.8)*.025);
+ head.rotation.z=Math.sin(t*.4)*.06;
+ eyes.forEach(e=>e.scale.y=t%4.3<.14?.1:1);
+ cy+=(yaw-cy)*.12;const D=Math.max(8,6.2/cam.aspect)*dist,y=.45+(1-Math.min(dist,1))*2.1;
+ cam.position.set(Math.sin(cy)*Math.cos(pitch)*D,y+Math.sin(pitch)*D,Math.cos(cy)*Math.cos(pitch)*D);cam.lookAt(0,y,0);ren.render(sc,cam)});
+msg.textContent='Geser untuk memutar, cubit atau gulir untuk memperbesar.';
+}catch(e){console.error(e);msg.textContent='Tampilan 3D gagal dimuat. Coba muat ulang atau pakai browser lain.'}},60);
+</script>
+</body>
+</html>
